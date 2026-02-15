@@ -234,11 +234,11 @@
     .fsign{margin-top:14px;font-size:14px;color:rgba(255,255,255,.4);font-family:'Dancing Script',cursive}
     .finale-hearts{font-size:28px;margin-top:16px;letter-spacing:8px;animation:hb 1.2s ease infinite}
     /* Full Screen Text Reveal */
-    .fs-reveal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .6s ease}
+    .fs-reveal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .6s ease;padding:24px;text-align:center}
     .fs-reveal.on{opacity:1;pointer-events:auto}
-    .fs-reveal .fs-mm{font-family:'MedievalSharp',cursive;font-size:clamp(32px,7vw,56px);color:#d4a04a;letter-spacing:6px;text-shadow:0 0 40px rgba(212,160,74,.4),0 0 80px rgba(212,160,74,.2);opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+    .fs-reveal .fs-mm{font-family:'MedievalSharp',cursive;font-size:clamp(22px,5.5vw,56px);color:#d4a04a;letter-spacing:clamp(2px,1vw,6px);text-shadow:0 0 40px rgba(212,160,74,.4),0 0 80px rgba(212,160,74,.2);opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
     .fs-reveal.on .fs-mm{opacity:1;transform:scale(1);transition-delay:.3s}
-    .fs-reveal .fs-sign{font-family:'Dancing Script',cursive;font-size:clamp(20px,4vw,32px);color:rgba(255,255,255,.6);margin-top:16px;opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+    .fs-reveal .fs-sign{font-family:'Dancing Script',cursive;font-size:clamp(16px,3.5vw,32px);color:rgba(255,255,255,.6);margin-top:16px;opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1);max-width:90vw}
     .fs-reveal.on .fs-sign{opacity:1;transform:scale(1);transition-delay:.6s}
     .fs-reveal .fs-hearts{font-size:40px;margin-top:20px;letter-spacing:12px;opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
     .fs-reveal.on .fs-hearts{opacity:1;transform:scale(1);transition-delay:.9s;animation:hb 1.2s ease infinite 1.2s}
@@ -450,8 +450,8 @@
         <div class="diff-line add">Synced — copy cat level: telepathic &#129504;</div>
         <div class="diff-line add">rando, DHOKLA, obsessed, allowed, 2^t</div>
         <div class="diff-line add">love = 2^t (no upper limit)</div>
-        <div class="diff-line add">future = FOREVER(Nilesh, Mehak) &#129535;</div>
-      </div>
+        <div class="diff-line add">future = FOREVER(Mehak, Nilesh) &#129535;</div>
+    </div>
     </div>
     <div class="prmb">&#128640; CI/CD Pipeline: Auto-deploying love since Dec 27, 2025 — new commits every day &#129535;</div>
   </div>
@@ -466,7 +466,7 @@
 
 <!-- ══ EXCEL ══ -->
 <section id="excel">
-  <h2 class="stit" style="color:#217346">Love_Analysis_Final_FINAL_v2.xlsx</h2>
+  <h2 class="stit" style="color:#217346;font-size:clamp(14px,4vw,42px);word-break:break-word">Love_Analysis_Final_FINAL_v2.xlsx</h2>
   <div class="xw">
     <div class="xbar"><div class="xdots"><span></span><span></span><span></span></div><div class="xtitle">&#128218; Love_Analysis_Final_FINAL_v2.xlsx — Excel</div></div>
     <div class="xrib"><span>Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>Love</span></div>
@@ -479,20 +479,20 @@
         <tr><td class="rn">3</td><td>Love Growth</td><td class="fm">=2^t (where t &#8593; every second)</td><td class="rs">&#8734; and growing</td></tr>
         <tr><td class="rn">4</td><td>Days Together</td><td class="fm">=DATEDIF("2025-12-27",TODAY(),"D")</td><td class="rs" id="daysCell">—</td></tr>
         <tr><td class="rn">5</td><td>Days Without Love</td><td class="fm">=COUNTIF(AllDays,"don't love Mehak")</td><td class="gn">0</td></tr>
-        <tr><td class="rn">6</td><td>Spotify Match</td><td class="fm">=Blend.Score("Nilesh","Mehak")</td><td class="rs" style="color:#1db954">100%</td></tr>
+        <tr><td class="rn">6</td><td>Spotify Match</td><td class="fm">=Blend.Score("Mehak","Nilesh")</td><td class="rs" style="color:#1db954">100%</td></tr>
         <tr><td class="rn">7</td><td>Our Song</td><td class="fm">=INDEX(Blend,MATCH(1,Rank,0))</td><td class="rs">Kudmayi &#127925;</td></tr>
         <tr><td class="rn">8</td><td>Obsession Level (Nilesh)</td><td class="fm">=IF(Nilesh.obsessed,"obviously","still obviously")</td><td class="rs">&#128580; "I'm NOT obsessed"</td></tr>
         <tr><td class="rn">9</td><td>Obsession Level (Mehak)</td><td class="fm">=IF(Mehak.obsessed,"please","YOU'RE obsessed")</td><td class="rs">&#128580; "Me? Never."</td></tr>
-        <tr><td class="rn">10</td><td>Height Gap</td><td class="fm">=ABS(Nilesh.height - Mehak.height)</td><td class="rs">Perfect &#128150;</td></tr>
+        <tr><td class="rn">10</td><td>Height Gap</td><td class="fm">=ABS(Mehak.height - Nilesh.height)</td><td class="rs">Perfect &#128150;</td></tr>
         <tr><td class="rn">11</td><td>Copy Cat Events</td><td class="fm">=COUNTIF(Conversations,"said same thing")</td><td class="rs">Too many &#128561;</td></tr>
         <tr><td class="rn">12</td><td>Uno Reverses (Mehak)</td><td class="fm">=COUNTIF(Arguments,"Mehak wins")</td><td class="rs">ALL of them</td></tr>
         <tr><td class="rn">13</td><td>Late Night Calls</td><td class="fm">=SUM(CallHours)</td><td class="rs">Never enough</td></tr>
-        <tr><td class="rn">14</td><td>Who's More Obsessed</td><td class="fm">=IF(Nilesh>Mehak,"Nilesh",IF(Mehak>Nilesh,"Mehak","BOTH"))</td><td class="rs">&#9888; CIRCULAR REF</td></tr>
+        <tr><td class="rn">14</td><td>Who's More Obsessed</td><td class="fm">=IF(Mehak>Nilesh,"Mehak",IF(Nilesh>Mehak,"Nilesh","BOTH"))</td><td class="rs">&#9888; CIRCULAR REF</td></tr>
         <tr><td class="rn">15</td><td>Pillow Forts Built</td><td class="fm">=COUNT(Forts)</td><td class="rs">1 (more to come)</td></tr>
         <tr><td class="rn">16</td><td>Times "aadat daal le"</td><td class="fm">=COUNTIF(Nilesh.phrases,"aadat daal le")</td><td class="rs">&#8734;</td></tr>
         <tr><td class="rn">17</td><td>Metro Mornings Together</td><td class="fm">=COUNTIF(Janakpuri,"cold but worth it")</td><td class="rs">Every single one &#10084;&#65039;</td></tr>
         <tr><td class="rn">18</td><td>Life Without Her</td><td class="fm">=INDEX(Feelings,MATCH("empty",Life,0))</td><td class="er">#N/A — does not compute</td></tr>
-        <tr><td class="rn">19</td><td>Verdict</td><td class="fm">=FOREVER(Nilesh, Mehak)</td><td class="hr">&#10084;&#65039; &#10084;&#65039; &#10084;&#65039;</td></tr>
+        <tr><td class="rn">19</td><td>Verdict</td><td class="fm">=FOREVER(Mehak, Nilesh)</td><td class="hr">&#10084;&#65039; &#10084;&#65039; &#10084;&#65039;</td></tr>
       </tbody>
     </table></div>
     <div class="xsb"><span>Sheet: Love Analysis &nbsp;|&nbsp; Actuarial Risk of Losing Her: 0.00%</span><span>SUM(Love) = 2^&#8734; &nbsp;|&nbsp; Nazar: &#129535;</span></div>
@@ -894,7 +894,8 @@ window.runFinaleScript=function(){
   let i=0;
   function typeLine(){
     if(i>=code.length){
-      /* Done — start reveal sequence */
+      /* Done — wait for reader, then start reveal sequence */
+      setTimeout(()=>{
       term.classList.add('fade');
       setTimeout(()=>{
         term.classList.remove('on','fade');
@@ -908,6 +909,7 @@ window.runFinaleScript=function(){
           },1000);
         },3500);
       },600);
+      },1500);
       return;
     }
     const item=code[i];
