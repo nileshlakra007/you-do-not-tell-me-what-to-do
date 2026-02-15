@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>For My Puchu — With Love, Your Shona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@700&family=Cinzel+Decorative:wght@700;900&family=MedievalSharp&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{font-family:'Poppins',sans-serif;background:#0d0d0d;color:#fff;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    .nav-dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:1000;display:flex;flex-direction:column;gap:10px}
+    .nav-dots a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);display:block;transition:all .3s;position:relative}
+    .nav-dots a.active,.nav-dots a:hover{background:#d4a04a;transform:scale(1.5)}
+    .nav-dots a .tip{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.9);color:#d4a04a;padding:3px 10px;border-radius:5px;font-size:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;font-family:'MedievalSharp',cursive}
+    .nav-dots a:hover .tip{opacity:1}
+    section{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;padding:80px 24px}
+    .stit{font-size:clamp(22px,5vw,42px);font-weight:800;text-align:center;margin-bottom:44px}
+
+    /* HERO */
+    #hero{background:linear-gradient(135deg,#0a0015,#0d0d0d 40%,#0f0a00);overflow:hidden}
+    #hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .hc{text-align:center;z-index:2;position:relative;display:flex;flex-direction:column;align-items:center}
+    .hc .owl{font-size:36px;opacity:0;animation:fu .8s ease forwards;animation-delay:.2s}
+    .hc .sub{font-family:'MedievalSharp',cursive;font-size:clamp(13px,3vw,18px);color:#d4a04a;letter-spacing:4px;opacity:0;animation:fu .8s ease forwards;animation-delay:.6s}
+    .hc .name{font-family:'Cinzel Decorative',cursive;font-size:clamp(48px,12vw,110px);background:linear-gradient(135deg,#d4a04a,#f5d998,#d4a04a,#a67c00);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fu .8s ease forwards,gs 4s ease infinite;animation-delay:.9s,0s;opacity:0;line-height:1.2}
+    .hc .nick{font-family:'Dancing Script',cursive;font-size:clamp(20px,5vw,36px);color:#ff6b8a;opacity:0;animation:fu .8s ease forwards;animation-delay:1.2s;margin-top:4px}
+    .hc .tag{font-family:'MedievalSharp',cursive;font-size:clamp(11px,2vw,16px);color:rgba(255,255,255,.4);margin-top:12px;opacity:0;animation:fu .8s ease forwards;animation-delay:1.5s}
+    .hc .place{font-size:12px;color:rgba(212,160,74,.4);margin-top:6px;opacity:0;animation:fu .8s ease forwards;animation-delay:1.8s;letter-spacing:2px}
+    .hc .hrt{font-size:30px;margin-top:14px;opacity:0;animation:fu .8s ease forwards,hb 1.2s ease infinite;animation-delay:2s,2s}
+    .scroll-h{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fu .8s ease forwards;animation-delay:2.3s}
+    .scroll-h span{font-size:10px;color:rgba(212,160,74,.35);letter-spacing:4px;font-family:'MedievalSharp',cursive}
+    .scroll-a{width:14px;height:14px;border-right:2px solid rgba(212,160,74,.35);border-bottom:2px solid rgba(212,160,74,.35);transform:rotate(45deg);animation:bd 1.5s ease infinite}
+
+    /* HERO MUSIC PLAYER */
+    .hero-player{margin-top:28px;opacity:0;animation:fu .8s ease forwards;animation-delay:2.5s;z-index:2;position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+    .player-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(212,160,74,.15);border-radius:20px;padding:24px 28px;max-width:400px;width:100%;display:flex;flex-direction:column;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+    .vinyl-wrap{position:relative;width:150px;height:150px;margin-bottom:16px;cursor:pointer}
+    .vinyl{width:150px;height:150px;border-radius:50%;background:conic-gradient(from 0deg,#1a1a1a,#333,#1a1a1a,#2a2a2a,#1a1a1a,#333,#1a1a1a);box-shadow:0 0 30px rgba(0,0,0,.5),0 0 60px rgba(212,160,74,.08);animation:spin 3s linear infinite;animation-play-state:paused;transition:box-shadow .3s}
+    .vinyl.playing{animation-play-state:running;box-shadow:0 0 30px rgba(0,0,0,.5),0 0 80px rgba(212,160,74,.25)}
+    .vinyl-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#d4a04a,#a855f7);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(212,160,74,.3)}
+    .vinyl-note{font-size:20px}
+    .vinyl-hole{width:6px;height:6px;border-radius:50%;background:#111;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .player-song{font-size:16px;font-weight:700;margin-bottom:1px;text-align:center}
+    .player-artist{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:3px;text-align:center}
+    .player-quote{font-size:11px;color:rgba(212,160,74,.4);font-style:italic;margin-bottom:14px;text-align:center}
+    .player-controls{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+    .p-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;padding:0}
+    .p-btn.play{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#d4a04a,#a855f7);box-shadow:0 4px 18px rgba(212,160,74,.3)}
+    .p-btn.play:hover{transform:scale(1.12);box-shadow:0 6px 24px rgba(212,160,74,.5)}
+    .p-btn.play svg{fill:#fff;width:18px;height:18px;margin-left:2px}
+    .p-btn.small svg{fill:rgba(255,255,255,.35);width:18px;height:18px;transition:fill .2s}
+    .p-btn.small:hover svg{fill:rgba(255,255,255,.7)}
+    .player-progress{max-width:320px;width:100%;display:flex;align-items:center;gap:8px}
+    .p-time{font-size:10px;color:rgba(255,255,255,.25);font-family:'Fira Code',monospace;min-width:36px;text-align:center}
+    .p-bar-wrap{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:2px;cursor:pointer;position:relative}
+    .p-bar{height:100%;background:linear-gradient(90deg,#d4a04a,#a855f7);border-radius:2px;width:0%;transition:width .1s linear}
+    .p-bar-wrap:hover .p-bar{height:5px;margin-top:-1px}
+    .p-dot{width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(0,0,0,.4);opacity:0;transition:opacity .2s}
+    .p-bar-wrap:hover .p-dot{opacity:1}
+    .player-fallback{font-size:10px;color:rgba(255,255,255,.2);margin-top:10px;text-align:center;line-height:1.4;display:none}
+    .player-fallback.show{display:block}
+
+    /* DICTIONARY */
+    #dict{background:linear-gradient(135deg,#0f0a00,#0d0d0d,#0a0015);padding:100px 24px}
+    #dict .stit{background:linear-gradient(135deg,#d4a04a,#f5d998);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;max-width:950px;width:100%}
+    .dc{background:rgba(212,160,74,.04);border:1px solid rgba(212,160,74,.1);border-radius:14px;padding:20px;transition:all .5s;opacity:0;transform:translateY(20px)}
+    .dc.v{opacity:1;transform:translateY(0)}
+    .dc:hover{border-color:rgba(212,160,74,.3);box-shadow:0 10px 28px rgba(212,160,74,.08);transform:translateY(-3px)}
+    .dw{font-family:'Fira Code',monospace;font-size:14px;font-weight:600;color:#d4a04a;margin-bottom:4px}
+    .dp{font-size:10px;color:rgba(255,255,255,.25);margin-bottom:6px;font-style:italic}
+    .dd{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5}
+    .de{font-size:11px;color:rgba(212,160,74,.45);margin-top:5px;font-style:italic}
+
+    /* EXCEL */
+    #excel{background:linear-gradient(180deg,#0d1117,#0a1628)}
+    .xw{background:#1e1e1e;border-radius:12px;max-width:880px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .xbar{background:#217346;padding:9px 14px;display:flex;align-items:center;gap:10px}
+    .xdots{display:flex;gap:5px}.xdots span{width:11px;height:11px;border-radius:50%}
+    .xdots span:nth-child(1){background:#ff5f57}.xdots span:nth-child(2){background:#febc2e}.xdots span:nth-child(3){background:#28c840}
+    .xtitle{flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,.9)}
+    .xrib{background:#2d2d2d;padding:4px 14px;display:flex;gap:14px;font-size:10px;color:#999;border-bottom:1px solid #404040}
+    .xrib span:first-child{color:#fff;border-bottom:2px solid #217346;padding-bottom:2px}
+    .fbar{background:#1e1e1e;padding:4px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #333;font-family:'Fira Code',monospace;font-size:10.5px}
+    .fbar .cr{background:#2d2d2d;padding:2px 7px;border-radius:3px;color:#999;min-width:36px;text-align:center}
+    .fbar .ft{color:#217346}
+    .xg{font-family:'Fira Code',monospace;font-size:11px;overflow-x:auto}
+    .xg table{width:100%;border-collapse:collapse}
+    .xg th{background:#2d2d2d;color:#999;padding:4px 8px;border:1px solid #404040;font-weight:400;font-size:10px}
+    .xg th.ch{min-width:110px}
+    .xg td{padding:7px 9px;border:1px solid #333;background:#1e1e1e;color:#e6edf3}
+    .xg td.rn{background:#2d2d2d;color:#999;text-align:center;width:30px;font-size:10px}
+    .xg td.fm{color:#217346}.xg td.rs{color:#f5d998;font-weight:600}
+    .xg td.hr{color:#ff2d55;text-align:center;font-size:14px}
+    .xg td.gn{color:#28c840}.xg td.er{color:#ff5f57}
+    .xsb{background:#217346;padding:4px 12px;font-size:9px;color:rgba(255,255,255,.8);display:flex;justify-content:space-between}
+
+    /* GIT LOG */
+    #gitlog{background:#0d1117;font-family:'Fira Code',monospace;padding:80px 24px}
+    .tw{background:#161b22;border-radius:12px;width:100%;max-width:840px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+    .tbar{background:#21262d;padding:10px 14px;display:flex;align-items:center;gap:8px}
+    .td{width:11px;height:11px;border-radius:50%}.td.r{background:#ff5f57}.td.y{background:#febc2e}.td.g{background:#28c840}
+    .tt{flex:1;text-align:center;color:rgba(255,255,255,.5);font-size:11px}
+    .tbody{padding:18px;font-size:11.5px;line-height:1.7}
+    .pr{color:#7ee787}.cm{color:#e6edf3}
+    .ge{margin:9px 0;opacity:0;transform:translateX(-20px);transition:all .6s}.ge.v{opacity:1;transform:translateX(0)}
+    .gh{color:#ffa657}.gd{color:#8b949e}.gm{color:#e6edf3}.ga{color:#d2a8ff;font-size:10.5px}.gb{color:#ff7b72}
+    .gdots{text-align:center;color:#8b949e;padding:8px 0;font-size:14px;letter-spacing:6px;opacity:0;transition:all .6s}.gdots.v{opacity:1}
+
+    /* PR DIFF */
+    #pr{background:linear-gradient(180deg,#0d1117,#161b22)}
+    .prc{background:#0d1117;border:1px solid #30363d;border-radius:12px;max-width:850px;width:100%;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4)}
+    .prh{padding:20px;border-bottom:1px solid #30363d}
+    .prs{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px;background:#8957e5;color:#fff}
+    .prt{font-size:clamp(15px,3.5vw,21px);font-weight:700;margin-bottom:5px}
+    .prm{color:#8b949e;font-size:11px}.prm strong{color:#e6edf3}.prm code{background:#30363d;padding:2px 6px;border-radius:4px;font-size:10px}
+    .diff-wrap{display:grid;grid-template-columns:1fr 1fr;font-family:'Fira Code',monospace;font-size:12px}
+    .diff-header{background:#161b22;padding:8px 14px;color:#8b949e;font-size:11px;border-bottom:1px solid #30363d;font-weight:600}
+    .diff-header.del{border-right:1px solid #30363d}
+    .diff-col{border-bottom:1px solid #21262d}
+    .diff-col.del{background:rgba(248,81,73,.06);border-right:1px solid #30363d}
+    .diff-col.add{background:rgba(63,185,80,.06)}
+    .diff-line{padding:4px 14px;line-height:1.7;font-size:11.5px}
+    .diff-line.del{color:#ffa198}.diff-line.del::before{content:'− ';color:#f85149;font-weight:700}
+    .diff-line.add{color:#7ee787}.diff-line.add::before{content:'+ ';color:#3fb950;font-weight:700}
+    .diff-line.ctx{color:#8b949e}.diff-line.ctx::before{content:'  '}
+    .prmb{background:linear-gradient(135deg,#8957e5,#a855f7);padding:12px 20px;text-align:center;font-weight:600;font-size:12px}
+
+    /* CODE ASCII ART */
+    #code{background:linear-gradient(180deg,#161b22,#1a1a2e)}
+    .ew{background:#1e1e1e;border-radius:12px;max-width:700px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .ebar{background:#2d2d2d;padding:8px 14px;display:flex;align-items:center;gap:8px}
+    .etab{background:#1e1e1e;padding:4px 12px;border-radius:6px 6px 0 0;font-family:'Fira Code',monospace;font-size:11px;color:#ccc}
+    .ebody{padding:18px;font-family:'Fira Code',monospace;font-size:11px;line-height:1.8}
+    .cl{display:flex}.ln{color:#555;min-width:28px;text-align:right;margin-right:12px;user-select:none}
+    .kw{color:#c586c0}.fn{color:#dcdcaa}.st{color:#ce9178}.co{color:#6a9955}
+    .vr{color:#9cdcfe}.op{color:#d4d4d4}.cs{color:#4ec9b0}.nm{color:#b5cea8}
+    .rbtn{display:block;margin:18px auto 0;padding:12px 34px;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:8px;font-family:'Fira Code',monospace;font-size:14px;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(35,134,54,.4)}
+    .rbtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(35,134,54,.6)}
+    .ow{max-width:700px;width:100%;margin-top:16px;background:#0d1117;border-radius:12px;overflow:hidden;max-height:0;opacity:0;transition:all .8s}
+    .ow.on{max-height:800px;opacity:1}
+    .obar{background:#161b22;padding:7px 12px;font-family:'Fira Code',monospace;font-size:11px;color:#8b949e}
+    .obody{padding:16px;font-family:'Fira Code',monospace;font-size:12px;line-height:1.5;color:#7ee787;white-space:pre;overflow-x:auto}
+
+    /* TILE REVEAL GAME */
+    #tiles{background:linear-gradient(135deg,#0a0015 0%,#0d0d0d 50%,#0f0a00 100%);padding:100px 24px}
+    #tiles .stit{background:linear-gradient(135deg,#d4a04a,#f5d998);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .tiles-sub{text-align:center;color:rgba(255,255,255,.35);font-size:13px;margin-top:-34px;margin-bottom:32px}
+    .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:700px;width:100%}
+    .tile{aspect-ratio:1;perspective:600px;cursor:pointer}
+    .tile-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+    .tile.flipped .tile-inner{transform:rotateY(180deg)}
+    .tile-front,.tile-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:14px;text-align:center}
+    .tile-front{background:linear-gradient(135deg,rgba(212,160,74,.1),rgba(168,85,247,.1));border:1px solid rgba(212,160,74,.15)}
+    .tile-front .tile-q{font-size:36px;font-weight:800;background:linear-gradient(135deg,#d4a04a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .tile-front .tile-tap{font-size:10px;color:rgba(255,255,255,.25);margin-top:6px}
+    .tile-back{background:linear-gradient(135deg,rgba(212,160,74,.12),rgba(168,85,247,.12));border:1px solid rgba(212,160,74,.25);transform:rotateY(180deg)}
+    .tile-back .tile-icon{font-size:24px;margin-bottom:6px}
+    .tile-back .tile-msg{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.4}
+    .tile.flipped .tile-front{border-color:rgba(212,160,74,.3)}
+
+    /* QUIZ */
+    #quiz{background:linear-gradient(180deg,#0d0d0d,#0a0015);padding:100px 24px}
+    #quiz .stit{background:linear-gradient(135deg,#d4a04a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .quiz-wrap{max-width:640px;width:100%;text-align:center}
+    .quiz-progress{width:100%;height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:16px;overflow:hidden}
+    .quiz-bar{height:100%;background:linear-gradient(90deg,#d4a04a,#a855f7);border-radius:2px;transition:width .5s;width:0%}
+    /* Animated Character */
+    .char-wrap{margin:0 auto 28px;position:relative;width:100px;height:120px}
+    .char-body{width:60px;height:60px;background:linear-gradient(135deg,#ffd700,#ffb347);border-radius:50%;margin:0 auto;position:relative;transition:transform .4s;box-shadow:0 4px 20px rgba(255,215,0,.2)}
+    .char-body.happy{animation:charBounce .5s ease}
+    .char-body.sad{animation:charDroop .5s ease forwards}
+    .char-eyes{display:flex;justify-content:center;gap:12px;padding-top:18px;position:relative}
+    .char-eye{width:8px;height:8px;background:#333;border-radius:50%;transition:all .3s}
+    .char-body.happy .char-eye{height:3px;border-radius:3px;margin-top:3px}
+    .char-body.sad .char-eye{height:10px;border-radius:50% 50% 50% 50%;background:#555}
+    .char-mouth{width:16px;height:8px;border-bottom:3px solid #333;border-radius:0 0 10px 10px;margin:6px auto 0;transition:all .3s}
+    .char-body.happy .char-mouth{border-color:#333;width:20px;height:10px}
+    .char-body.sad .char-mouth{border-bottom:none;border-top:3px solid #555;border-radius:10px 10px 0 0;width:14px;height:6px;margin-top:8px}
+    .char-tear{position:absolute;width:4px;height:0;background:#79c0ff;border-radius:0 0 4px 4px;opacity:0;transition:all .3s}
+    .char-tear.l{left:calc(50% - 18px);top:28px}
+    .char-tear.r{left:calc(50% + 14px);top:28px}
+    .char-body.sad .char-tear{height:10px;opacity:.7;animation:tearDrop 1s ease infinite}
+    .char-sparkle{position:absolute;font-size:16px;opacity:0;transition:all .3s}
+    .char-sparkle.l{left:2px;top:0}.char-sparkle.r{right:2px;top:0}
+    .char-body.happy~.char-sparkle{opacity:1;animation:sparkPop .5s ease}
+    .char-hat{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:20px solid #d4a04a;position:absolute;top:-18px;left:50%;transform:translateX(-50%)}
+    .char-label{font-size:11px;color:rgba(255,255,255,.3);margin-top:8px;transition:all .3s;min-height:18px}
+    .char-label.happy{color:#7ee787}.char-label.sad{color:#ffa198}
+    @keyframes charBounce{0%{transform:scale(1)}30%{transform:scale(1.2) translateY(-8px)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+    @keyframes charDroop{0%{transform:translateY(0)}100%{transform:translateY(4px)}}
+    @keyframes tearDrop{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(12px);opacity:0}}
+    @keyframes sparkPop{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+    .q-type{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+    .q-type.sit{background:rgba(168,85,247,.15);color:#a855f7}
+    .q-type.who{background:rgba(212,160,74,.15);color:#d4a04a}
+    .q-type.emoji{background:rgba(255,45,85,.15);color:#ff6b8a}
+    .qq{font-size:clamp(16px,3.5vw,22px);font-weight:600;margin-bottom:24px;line-height:1.4}
+    .qos{display:flex;flex-direction:column;gap:9px}
+    .qo{padding:12px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;font-size:14px;color:#e6edf3;cursor:pointer;transition:all .3s;text-align:left}
+    .qo:hover{background:rgba(212,160,74,.08);border-color:rgba(212,160,74,.25);transform:translateX(5px)}
+    .qo.c{background:rgba(35,134,54,.18);border-color:#238636}
+    .qo.w{background:rgba(255,45,85,.12);border-color:#ff2d55}
+    .qo.d{pointer-events:none;opacity:.35}
+    .q-result{display:none;text-align:center}
+    .q-score{font-size:60px;font-weight:800;background:linear-gradient(135deg,#d4a04a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .q-result-msg{font-size:15px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5;white-space:pre-line}
+    .q-explanation{font-size:12px;color:rgba(212,160,74,.5);margin-top:10px;min-height:20px;transition:opacity .3s;font-style:italic;line-height:1.4}
+    .q-next{display:none;margin:18px auto 0;padding:10px 32px;background:linear-gradient(135deg,#d4a04a,#a855f7);color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(212,160,74,.3)}
+    .q-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(212,160,74,.5)}
+    .q-next.show{display:inline-block;animation:fu .4s ease}
+
+    /* FINALE */
+    #finale{background:linear-gradient(135deg,#0a0015,#0d0d0d,#0f0a00);overflow:hidden;min-height:100vh}
+    #finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .fc{z-index:2;position:relative;text-align:center;max-width:620px}
+    .fmsg{font-family:'Dancing Script',cursive;font-size:clamp(19px,4.2vw,32px);line-height:1.7;color:#f5d998;opacity:0;animation:fu 1s ease forwards;animation-delay:.3s}
+    .fmsg em{color:#ff6b8a}
+    .fmsg .fq{font-family:'Poppins',sans-serif;font-size:clamp(12px,1.8vw,15px);color:rgba(255,255,255,.35);display:block;margin-top:18px;font-style:italic}
+    .vbtn-wrap{margin-top:36px;opacity:0;animation:fu 1s ease forwards;animation-delay:.8s;position:relative;display:inline-block}
+    .vbtn-glow{position:absolute;inset:-4px;border-radius:54px;background:linear-gradient(135deg,#d4a04a,#a855f7,#ff2d55,#d4a04a);background-size:300% 300%;animation:gs 3s ease infinite;filter:blur(12px);opacity:.5;z-index:0}
+    .vbtn{position:relative;z-index:1;padding:18px 50px;background:linear-gradient(135deg,#1a1a2e,#0d0d0d);color:#fff;border:2px solid rgba(212,160,74,.4);border-radius:50px;font-family:'MedievalSharp',cursive;font-size:18px;font-weight:400;cursor:pointer;transition:all .3s;letter-spacing:2px;display:inline-block}
+    .vbtn:hover{border-color:rgba(212,160,74,.8);transform:scale(1.05);box-shadow:0 0 40px rgba(212,160,74,.3)}
+    .vbtn:active{transform:scale(.97)}
+    .vbtn .vbtn-text{background:linear-gradient(135deg,#d4a04a,#f5d998,#a855f7);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gs 4s ease infinite}
+    .finale-reveal{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.5s ease,opacity 1s ease .3s}
+    .finale-reveal.on{max-height:300px;opacity:1}
+    .fmm{margin-top:28px;font-family:'MedievalSharp',cursive;font-size:17px;color:rgba(212,160,74,.6);letter-spacing:3px;text-shadow:0 0 20px rgba(212,160,74,.2)}
+    .fsign{margin-top:14px;font-size:14px;color:rgba(255,255,255,.4);font-family:'Dancing Script',cursive}
+    .finale-hearts{font-size:28px;margin-top:16px;letter-spacing:8px;animation:hb 1.2s ease infinite}
+    /* Full Screen Text Reveal */
+    .fs-reveal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .6s ease}
+    .fs-reveal.on{opacity:1;pointer-events:auto}
+    .fs-reveal .fs-mm{font-family:'MedievalSharp',cursive;font-size:clamp(32px,7vw,56px);color:#d4a04a;letter-spacing:6px;text-shadow:0 0 40px rgba(212,160,74,.4),0 0 80px rgba(212,160,74,.2);opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+    .fs-reveal.on .fs-mm{opacity:1;transform:scale(1);transition-delay:.3s}
+    .fs-reveal .fs-sign{font-family:'Dancing Script',cursive;font-size:clamp(20px,4vw,32px);color:rgba(255,255,255,.6);margin-top:16px;opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+    .fs-reveal.on .fs-sign{opacity:1;transform:scale(1);transition-delay:.6s}
+    .fs-reveal .fs-hearts{font-size:40px;margin-top:20px;letter-spacing:12px;opacity:0;transform:scale(.5);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+    .fs-reveal.on .fs-hearts{opacity:1;transform:scale(1);transition-delay:.9s;animation:hb 1.2s ease infinite 1.2s}
+    .fs-reveal.shrink .fs-mm{font-size:17px;letter-spacing:3px;text-shadow:0 0 20px rgba(212,160,74,.2);transform:scale(.4);opacity:0;transition:all 1s ease}
+    .fs-reveal.shrink .fs-sign{font-size:14px;transform:scale(.4);opacity:0;transition:all 1s ease .1s}
+    .fs-reveal.shrink .fs-hearts{font-size:28px;transform:scale(.4);opacity:0;transition:all 1s ease .2s}
+    .fs-reveal.gone{opacity:0;transition:opacity .4s ease}
+    /* Finale Terminal Overlay */
+    .finale-terminal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s ease}
+    .finale-terminal.on{opacity:1;pointer-events:auto}
+    .finale-terminal.fade{opacity:0}
+    /* Pre-run code view */
+    .ft-pre{padding:16px;font-family:'Fira Code',monospace;font-size:11.5px;line-height:1.8;color:#e6edf3;overflow-y:auto;max-height:55vh}
+    .ft-pre .ft-ln{display:flex}
+    .ft-pre .ft-num{color:#555;min-width:28px;text-align:right;margin-right:12px;user-select:none}
+    .ft-pre .ft-kw{color:#c586c0}
+    .ft-pre .ft-fn{color:#dcdcaa}
+    .ft-pre .ft-st{color:#ce9178}
+    .ft-pre .ft-co{color:#6a9955}
+    .ft-pre .ft-vr{color:#9cdcfe}
+    .ft-pre .ft-op{color:#d4d4d4}
+    .ft-pre .ft-cs{color:#4ec9b0}
+    .ft-run-wrap{padding:16px;text-align:center;border-top:1px solid #21262d}
+    .ft-run-btn{padding:12px 36px;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:8px;font-family:'Fira Code',monospace;font-size:14px;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(35,134,54,.4)}
+    .ft-run-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(35,134,54,.6)}
+    .ft-window{background:#0d1117;border:1px solid #30363d;border-radius:12px;max-width:680px;width:90%;max-height:80vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.9);transition:transform .4s ease}
+    .finale-terminal.on .ft-window{transform:scale(1)}
+    .ft-bar{background:#161b22;padding:10px 14px;display:flex;align-items:center;gap:8px}
+    .ft-dot{width:11px;height:11px;border-radius:50%}
+    .ft-dot.r{background:#ff5f57}.ft-dot.y{background:#febc2e}.ft-dot.g{background:#28c840}
+    .ft-title{flex:1;text-align:center;font-family:'Fira Code',monospace;font-size:11px;color:rgba(255,255,255,.4)}
+    .ft-body{padding:16px;font-family:'Fira Code',monospace;font-size:11.5px;line-height:1.5;color:#7ee787;white-space:pre;overflow-x:auto;overflow-y:auto;max-height:65vh}
+    .ft-cursor{display:inline-block;width:7px;height:14px;background:#7ee787;animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+    @keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes gs{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    @keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+    @keyframes bd{0%,100%{transform:translateY(0) rotate(45deg);opacity:.3}50%{transform:translateY(8px) rotate(45deg);opacity:1}}
+    @keyframes cf{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    @media(max-width:640px){.nav-dots{right:8px;gap:6px}.nav-dots a{width:6px;height:6px}.tbody,.ebody{font-size:9px;padding:10px}.parch{padding:22px 16px}.prc{margin:0 4px}.dg,.tg{grid-template-columns:1fr 1fr}.xg{font-size:9.5px}.diff-wrap{grid-template-columns:1fr;}.diff-header.del{border-right:none}}
+  </style>
+</head>
+<body>
+
+<nav class="nav-dots">
+  <a href="#hero"><span class="tip">The Beginning</span></a>
+  <a href="#dict"><span class="tip">Our Dictionary</span></a>
+  <a href="#gitlog"><span class="tip">git log</span></a>
+  <a href="#pr"><span class="tip">The PR</span></a>
+  <a href="#tiles"><span class="tip">Reveal Game</span></a>
+  <a href="#excel"><span class="tip">Love.xlsx</span></a>
+  <a href="#quiz"><span class="tip">The Quiz</span></a>
+  <a href="#finale"><span class="tip">Forever</span></a>
+</nav>
+
+<!-- ══ 1. HERO ══ -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hc">
+    <div class="owl">&#129417;</div>
+    <p class="sub">A letter has arrived for</p>
+    <h1 class="name">Mehak</h1>
+    <p class="nick">My Puchu &#129419;</p>
+    <p class="tag">A love story told in code, spreadsheets, spells &amp; music</p>
+    <p class="place">&#10024; It started in Jaisalmer &bull; December 26, 2025 &#10024;</p>
+    <div class="hrt">&#9889;&#129505;&#127775;</div>
+    <div class="hero-player">
+      <div class="player-card">
+      <div class="vinyl-wrap" id="vinylWrap">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-label">
+            <span class="vinyl-note">&#127925;</span>
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+      </div>
+      <div class="player-song">I Like Me Better</div>
+      <div class="player-artist">Lauv</div>
+      <div class="player-quote">"Because I like me better when I'm with you"</div>
+      <div class="player-controls">
+        <button class="p-btn small" onclick="playerSeek(-10)" title="Back 10s">
+          <svg viewBox="0 0 24 24"><path d="M12.5 3C17.15 3 21.08 6.03 22.45 10.16L20.5 10.5C19.34 7.12 16.18 4.75 12.5 4.75C7.95 4.75 4.25 8.45 4.25 13S7.95 21.25 12.5 21.25C16.18 21.25 19.34 18.88 20.5 15.5L22.45 15.84C21.08 19.97 17.15 23 12.5 23C6.98 23 2.5 18.52 2.5 13S6.98 3 12.5 3Z"/><text x="9" y="15" font-size="7" fill="currentColor">10</text></svg>
+        </button>
+        <button class="p-btn play" id="playBtn" onclick="togglePlay()">
+          <svg viewBox="0 0 24 24" id="playIcon"><polygon points="6,3 20,12 6,21"/></svg>
+        </button>
+        <button class="p-btn small" onclick="playerSeek(10)" title="Forward 10s">
+          <svg viewBox="0 0 24 24"><path d="M11.5 3C6.85 3 2.92 6.03 1.55 10.16L3.5 10.5C4.66 7.12 7.82 4.75 11.5 4.75C16.05 4.75 19.75 8.45 19.75 13S16.05 21.25 11.5 21.25C7.82 21.25 4.66 18.88 3.5 15.5L1.55 15.84C2.92 19.97 6.85 23 11.5 23C17.02 23 21.5 18.52 21.5 13S17.02 3 11.5 3Z"/><text x="8" y="15" font-size="7" fill="currentColor">10</text></svg>
+        </button>
+      </div>
+      <div class="player-progress">
+        <span class="p-time" id="pCur">0:00</span>
+        <div class="p-bar-wrap" id="pBarWrap">
+          <div class="p-bar" id="pBar"></div>
+          <div class="p-dot" id="pDot"></div>
+        </div>
+        <span class="p-time" id="pDur">0:00</span>
+      </div>
+      <div class="player-fallback" id="pFallback">
+        &#9888; Place <strong>song.mp3</strong> in the same folder as this file
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-h"><span>SCROLL</span><div class="scroll-a"></div></div>
+</section>
+
+<!-- ══ 4. DICTIONARY ══ -->
+<section id="dict">
+  <h2 class="stit">The Puchu-Shona Dictionary &#128214;</h2>
+  <div class="dg">
+    <div class="dc"><div class="dw">rando guy / rando girl</div><div class="dp">/ˈræn.doʊ/</div><div class="dd">What we called each other before we became us. The original inside joke from Jaisalmer.</div><div class="de">"You rando guy." "You rando girl." — Dec 2025</div></div>
+    <div class="dc"><div class="dw">DHOKLA</div><div class="dp">/ˈdoʊk.lɑː/</div><div class="dd">Secret code word. Someone's listening and we need to stop gossiping — immediately. Written on a bracelet so Mehak never forgets.</div><div class="de">*Nilesh writes it on a bracelet at a Jaisalmer market*</div></div>
+    <div class="dc"><div class="dw">copy cat</div><div class="dp">/ˈkɒp.i kæt/</div><div class="dd">When one of us says or does the exact same thing the other was about to. Happens constantly. It's scary at this point.</div><div class="de">"Tu krti hai copy!" — both, at the same time</div></div>
+    <div class="dc"><div class="dw">2^t</div><div class="dp">/tuː tə ðə tiː/</div><div class="dd">Our love formula. t increases every second. The love grows exponentially — no upper limit, no overflow error.</div><div class="de">"2^t chlta hai mera" — Mehak, being mathematically romantic</div></div>
+    <div class="dc"><div class="dw">Uno reverse</div><div class="dp">/ˈuː.noʊ rɪˈvɜːrs/</div><div class="dd">Mehak's signature move when Nilesh tries to act over-cool or over-smart. She flips it right back and wins. Every. Single. Time.</div><div class="de">"Uno reverse krdia maine" — Mehak, humbling Nilesh daily</div></div>
+    <div class="dc"><div class="dw">Unagi &#127843;</div><div class="dp">/uːˈnɑː.ɡiː/</div><div class="dd">From Friends. Nilesh genuinely believes he has superior self-awareness and alertness about his surroundings. Mehak disagrees — with annoyed side-eye looks.</div><div class="de">Nilesh: "I have Unagi." Mehak: *&#128580;*</div></div>
+    <div class="dc"><div class="dw">ewww / ew creep</div><div class="dp">/juːː/</div><div class="dd">Said whenever one of us is being too romantic or cheesy. Never actually means "ew." Always means "I love it but won't admit it."</div><div class="de">Nilesh: *says something sweet* Mehak: "Ewww"</div></div>
+    <div class="dc"><div class="dw">aadat daal le</div><div class="dp">/ˈɑː.dət dɑːl leɪ/</div><div class="dd">"Get used to it." Said by Nilesh when he does something annoyingly sweet that Mehak complains about but secretly adores.</div><div class="de">*does something cute* "Aadat daal le" — Nilesh</div></div>
+    <div class="dc"><div class="dw">Baddie / Pookie</div><div class="dp">/ˈbæd.i/ → /ˈpʊk.i/</div><div class="dd">Mehak: wannabe baddie. Reality: too pookie to be a baddie. Nilesh's official assessment. She pretends to hate it.</div><div class="de">"You're too pookie to be a baddie" — Nilesh</div></div>
+    <div class="dc"><div class="dw">my brain is not braining</div><div class="dp">/breɪn nɒt breɪ.nɪŋ/</div><div class="dd">Mehak's state of mind when she's frustrated, drowning in work, and new things keep piling up faster than she can cope.</div><div class="de">"My brain is not braining" — Mehak, when deadlines hit like a truck</div></div>
+    <div class="dc"><div class="dw">Nile ki Nili</div><div class="dp">/niːl kiː niː.liː/</div><div class="dd">Nile is short for Nilesh. It rhymes, so friends started calling Mehak "Nili." Nile ki Nili. It just stuck.</div><div class="de">Friends: "Nile ki Nili aa gayi!" — and it was canon.</div></div>
+    <div class="dc"><div class="dw">pyaar chupae nhi chupta</div><div class="dp">/pjɑːr tʃʰʊ.pɑːe niː tʃʰʊp.tɑː/</div><div class="dd">"Love can't be hidden." Nilesh's mom saw the hickey — "Khoon jama hua hai, kisse ladai hui?" Mehak's response? This legendary line. &#128514;</div><div class="de">Mom: "Kisse ladai hui?" Mehak: "Pyaar chupae nhi chupta"</div></div>
+    <div class="dc"><div class="dw">Menil / Milesh</div><div class="dp">/meɪ.nɪl/ /mɪ.leʃ/</div><div class="dd">Baby name suggestions from friends. Mehak + Nilesh = Menil or Milesh. Also in the running: Chintu &amp; Chinki.</div><div class="de">The kids are already named. They just don't exist yet.</div></div>
+    <div class="dc"><div class="dw">YOU DO NOT TELL ME WHAT TO DO</div><div class="dp">/emphatic declaration/</div><div class="dd">Nilesh's iconic line. Said with maximum drama when Mehak tells him to book separate cabs for home or stop sending too many gifts.</div><div class="de">Mehak: "Apna cab book kro alag" — Nilesh: "YOU DO NOT TELL ME WHAT TO DO"</div></div>
+    <div class="dc"><div class="dw">tab theory</div><div class="dp">/tæb ˈθɪə.ri/</div><div class="dd">When either of them suddenly goes quiet because their brain opened a new background tab and is now processing something entirely different. They both do it. Mehak named it. Nilesh let her take the credit.</div><div class="de">One of them: "Hello??" The other: "...haan, soch rha tha"</div></div>
+    <div class="dc"><div class="dw">obsessed</div><div class="dp">/əbˈsɛst/</div><div class="dd">Used constantly to taunt each other in a sassy, playful way. Both imply the other person is totally obsessed with them while acting completely nonchalant themselves. Neither will admit they're the obsessed one.</div><div class="de">"Tu obsessed hai merse." "Me? Please. YOU'RE obsessed." — daily, both of them</div></div>
+    <div class="dc"><div class="dw">&#128580;</div><div class="dp">/the look/</div><div class="dd">Mehak taught Nilesh that this is the exact expression she makes when she doesn't know how to respond to something. He now uses it too. One emoji. A thousand unsaid words.</div><div class="de">Nilesh says something. Mehak has no words. Just: &#128580;</div></div>
+    <div class="dc"><div class="dw">allowed</div><div class="dp">/əˈlaʊd/</div><div class="dd">A warm way of giving permission when the other person isn't sure how much they can intrude, or sincerely asks to do something but doesn't want it to feel "too soon" or "too much." No judgement. Just: allowed.</div><div class="de">"Can I...?" "Allowed." — and suddenly everything feels safe</div></div>
+  </div>
+</section>
+
+<!-- ══ 6. GIT LOG ══ -->
+<section id="gitlog">
+  <p style="color:rgba(255,255,255,.35);font-size:13px;margin-bottom:20px;text-align:center;max-width:600px;line-height:1.5"><em>In software, a <strong style="color:#7ee787">git log</strong> records every change ever made — a timeline you can never lose. This is ours.</em></p>
+  <div class="tw">
+    <div class="tbar"><span class="td r"></span><span class="td y"></span><span class="td g"></span><span class="tt">our-love-story — zsh</span></div>
+    <div class="tbody">
+      <div><span class="pr">~/our-story $</span> <span class="cm">git log --oneline --graph --all</span></div><br/>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec26a</span> — <span class="gd">(origin/first-meeting)</span> <span class="gm">Init: She walked onto the bus</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Jaw dropped. A princess from heaven. &#128525;</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec26b</span> — <span class="gm">feat: She danced to every Bollywood song — even the item songs</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;"Okay, there's hope." &#128131;</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec27a</span> — <span class="gm">feat: ATV ride — first real conversation</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Thank you Christy for the setup.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec27b</span> — <span class="gm">feat: She held my hand on the sand dunes &#127775;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Stars above. Her hand in mine. Never letting go.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec27c</span> — <span class="gm">feat: Harry Potter Bluetooth speaker &#9889; "Are you ALSO a fan?!"</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Two nerds under the stars. Best discovery.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec27d</span> — <span class="gm">feat: 4-hour bonfire — freezing, alive, staying</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;If we stand up, this moment ends. So we stayed.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec28a</span> — <span class="gm">feat: 2 AM mattress fort &#127984;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Mattresses, blankets, snacks, gossip. DHOKLA born here.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec28b</span> — <span class="gm">feat: 4 AM tea mission — Operation Kettle &#9749;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;BANG. Christy woke up. Heart pounding. Mission accomplished.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec28c</span> — <span class="gm">feat: First date — tea on a jeep under the stars</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;"Is this our first date?" — "More dates to come." &#128150;</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec28d</span> — <span class="gm">feat: Sunrise on a camel &#127749;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Most beautiful sunrise. But I was looking at her.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec28e</span> — <span class="gm">feat: First kiss &#128140;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;"Can I kiss you?" "Okay." Best deploy ever.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec29a</span> — <span class="gm">feat: DHOKLA bracelet &#128172;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;"I'm not gonna talk to you after the trip." Sure, rando girl.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">dec31a</span> — <span class="gm">merge: New Year's Eve midnight kiss &#127881;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;10, 9, 8... 1. Filmy AF.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">jan05a</span> — <span class="gm">feat: Spotify Blend hits 100% &#127925; Kudmayi #1</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Even algorithms confirmed it.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">jan12a</span> — <span class="gm">feat: Old Delhi food crawl &#127835;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Street food, chaos, narrow lanes — exploring the old city together.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">jan18a</span> — <span class="gm">feat: Fine dine at 32nd Avenue &#127863;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Dressed up. Good food. Better company.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">jan22a</span> — <span class="gm">feat: Shopping spree + Clubbing night &#128131;&#127926;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;From trying on outfits to dancing the night away.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">daily01</span> — <span class="gm">feat: Janakpuri Metro — cold mornings, rain, breakfast from home</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Meeting at the station in freezing cold, even rain. Sharing dabba breakfast on the platform before office. Every. Single. Day.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">daily02</span> — <span class="gm">feat: Evening metro — holding hands through the crowd &#128587;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Offices opposite each other. Meet in the evening. Hold hands the whole journey. Balance each other in crowded metros. Not letting go.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">daily03</span> — <span class="gm">feat: Karol Bagh bench — fruit salad, gossip, heart-to-heart</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Same bench. Every evening. Judging people, sharing gossip, eating fruit salad, talking about everything and nothing.</span></div>
+      <div class="ge"><span class="gb">* </span><span class="gh">daily04</span> — <span class="gm">feat: Office visits — "just passing by" &#128064;</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;Sometimes she visits his office. Sometimes he visits hers. Always "just passing by." Never just passing by.</span></div>
+      <div class="gdots">. &nbsp; . &nbsp; .</div>
+      <div class="ge"><span class="gb">* </span><span class="gh">HEAD</span> — <span class="gd">(HEAD -> main, origin/forever)</span> <span class="gm">Still writing our story...</span><br/><span class="ga">&nbsp;&nbsp;&nbsp;From "rando" to Puchu &amp; Shona. From Jaisalmer to forever. &#10084;&#65039;&#129535;</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7. PULL REQUEST — SIDE-BY-SIDE DIFF ══ -->
+<section id="pr">
+  <p style="color:rgba(255,255,255,.35);font-size:13px;margin-bottom:20px;text-align:center;max-width:600px;line-height:1.5"><em>In software, a <strong style="color:#a855f7">Pull Request</strong> is how you propose changes to a codebase. Someone reviews it, approves it, and it gets merged forever. This one changed my life.</em></p>
+  <div class="prc">
+    <div class="prh">
+      <div class="prs">&#9733; Merged</div>
+      <h2 class="prt">Pull Request: Refactor life.js — Add Mehak #1</h2>
+      <p class="prm"><strong>nlakra</strong> merged <strong>&#8734;</strong> commits into <code>main</code> from <code>feature/jaisalmer-love</code> &nbsp; <span style="color:#f85149">−15</span> <span style="color:#3fb950">+15</span></p>
+    </div>
+    <div class="diff-wrap">
+      <div class="diff-header del">&#128308; life_before_mehak.js (deleted)</div>
+      <div class="diff-header add">&#128994; life_with_mehak.js (added)</div>
+      <div class="diff-col del">
+        <div class="diff-line del">Lonely evenings</div>
+        <div class="diff-line del">Single-player mode</div>
+        <div class="diff-line del">Empty passenger seat</div>
+        <div class="diff-line del">Cooking for one</div>
+        <div class="diff-line del">Sad Spotify playlists</div>
+        <div class="diff-line del">Cold mornings at metro alone</div>
+        <div class="diff-line del">No one to gossip with</div>
+        <div class="diff-line del">Sleeping on time</div>
+        <div class="diff-line del">Normal heart rate</div>
+        <div class="diff-line del">"I'm fine"</div>
+        <div class="diff-line del">Weekends = empty</div>
+        <div class="diff-line del">No inside jokes</div>
+        <div class="diff-line del">Out of sync with everyone</div>
+        <div class="diff-line del">love = undefined</div>
+        <div class="diff-line del">future = null</div>
+      </div>
+      <div class="diff-col add">
+        <div class="diff-line add">Harry Potter marathons + Kudmayi karaoke</div>
+        <div class="diff-line add">Co-op mode: Mehak joined the party</div>
+        <div class="diff-line add">Her hand in mine, always</div>
+        <div class="diff-line add">Sharing dabba at Janakpuri Metro &#128150;</div>
+        <div class="diff-line add">100% Blend + I Like Me Better on repeat</div>
+        <div class="diff-line add">Cold mornings together — worth every shiver</div>
+        <div class="diff-line add">DHOKLA protocol: gossip level = expert</div>
+        <div class="diff-line add">4 AM bonfires + mattress forts + tea missions</div>
+        <div class="diff-line add">Heart rate: permanently elevated &#128147;</div>
+        <div class="diff-line add">"I'm home" (wherever she is)</div>
+        <div class="diff-line add">Old Delhi + 32nd Ave + shopping + clubbing</div>
+        <div class="diff-line add">Synced — copy cat level: telepathic &#129504;</div>
+        <div class="diff-line add">rando, DHOKLA, obsessed, allowed, 2^t</div>
+        <div class="diff-line add">love = 2^t (no upper limit)</div>
+        <div class="diff-line add">future = FOREVER(Nilesh, Mehak) &#129535;</div>
+      </div>
+    </div>
+    <div class="prmb">&#128640; CI/CD Pipeline: Auto-deploying love since Dec 27, 2025 — new commits every day &#129535;</div>
+  </div>
+</section>
+
+<!-- ══ 9. TILE REVEAL GAME ══ -->
+<section id="tiles">
+  <h2 class="stit">Tap to Reveal &#10024;</h2>
+  <p class="tiles-sub">Each tile hides a reason I love you. Flip them all.</p>
+  <div class="tg" id="tileGrid"></div>
+</section>
+
+<!-- ══ EXCEL ══ -->
+<section id="excel">
+  <h2 class="stit" style="color:#217346">Love_Analysis_Final_FINAL_v2.xlsx</h2>
+  <div class="xw">
+    <div class="xbar"><div class="xdots"><span></span><span></span><span></span></div><div class="xtitle">&#128218; Love_Analysis_Final_FINAL_v2.xlsx — Excel</div></div>
+    <div class="xrib"><span>Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>Love</span></div>
+    <div class="fbar"><div class="cr">B2</div><div class="ft">=VLOOKUP("soulmate", Jaisalmer_Trip!A:Z, 2, FALSE)</div></div>
+    <div class="xg"><table>
+      <thead><tr><th style="width:30px"></th><th class="ch">A</th><th class="ch">B</th><th class="ch">C</th></tr></thead>
+      <tbody>
+        <tr><td class="rn">1</td><td><strong>Variable</strong></td><td><strong>Formula</strong></td><td><strong>Result</strong></td></tr>
+        <tr><td class="rn">2</td><td>Soulmate</td><td class="fm">=VLOOKUP("soulmate",Jaisalmer,2,FALSE)</td><td class="rs">Mehak &#10084;&#65039;</td></tr>
+        <tr><td class="rn">3</td><td>Love Growth</td><td class="fm">=2^t (where t &#8593; every second)</td><td class="rs">&#8734; and growing</td></tr>
+        <tr><td class="rn">4</td><td>Days Together</td><td class="fm">=DATEDIF("2025-12-27",TODAY(),"D")</td><td class="rs" id="daysCell">—</td></tr>
+        <tr><td class="rn">5</td><td>Days Without Love</td><td class="fm">=COUNTIF(AllDays,"don't love Mehak")</td><td class="gn">0</td></tr>
+        <tr><td class="rn">6</td><td>Spotify Match</td><td class="fm">=Blend.Score("Nilesh","Mehak")</td><td class="rs" style="color:#1db954">100%</td></tr>
+        <tr><td class="rn">7</td><td>Our Song</td><td class="fm">=INDEX(Blend,MATCH(1,Rank,0))</td><td class="rs">Kudmayi &#127925;</td></tr>
+        <tr><td class="rn">8</td><td>Obsession Level (Nilesh)</td><td class="fm">=IF(Nilesh.obsessed,"obviously","still obviously")</td><td class="rs">&#128580; "I'm NOT obsessed"</td></tr>
+        <tr><td class="rn">9</td><td>Obsession Level (Mehak)</td><td class="fm">=IF(Mehak.obsessed,"please","YOU'RE obsessed")</td><td class="rs">&#128580; "Me? Never."</td></tr>
+        <tr><td class="rn">10</td><td>Height Gap</td><td class="fm">=ABS(Nilesh.height - Mehak.height)</td><td class="rs">Perfect &#128150;</td></tr>
+        <tr><td class="rn">11</td><td>Copy Cat Events</td><td class="fm">=COUNTIF(Conversations,"said same thing")</td><td class="rs">Too many &#128561;</td></tr>
+        <tr><td class="rn">12</td><td>Uno Reverses (Mehak)</td><td class="fm">=COUNTIF(Arguments,"Mehak wins")</td><td class="rs">ALL of them</td></tr>
+        <tr><td class="rn">13</td><td>Late Night Calls</td><td class="fm">=SUM(CallHours)</td><td class="rs">Never enough</td></tr>
+        <tr><td class="rn">14</td><td>Who's More Obsessed</td><td class="fm">=IF(Nilesh>Mehak,"Nilesh",IF(Mehak>Nilesh,"Mehak","BOTH"))</td><td class="rs">&#9888; CIRCULAR REF</td></tr>
+        <tr><td class="rn">15</td><td>Pillow Forts Built</td><td class="fm">=COUNT(Forts)</td><td class="rs">1 (more to come)</td></tr>
+        <tr><td class="rn">16</td><td>Times "aadat daal le"</td><td class="fm">=COUNTIF(Nilesh.phrases,"aadat daal le")</td><td class="rs">&#8734;</td></tr>
+        <tr><td class="rn">17</td><td>Metro Mornings Together</td><td class="fm">=COUNTIF(Janakpuri,"cold but worth it")</td><td class="rs">Every single one &#10084;&#65039;</td></tr>
+        <tr><td class="rn">18</td><td>Life Without Her</td><td class="fm">=INDEX(Feelings,MATCH("empty",Life,0))</td><td class="er">#N/A — does not compute</td></tr>
+        <tr><td class="rn">19</td><td>Verdict</td><td class="fm">=FOREVER(Nilesh, Mehak)</td><td class="hr">&#10084;&#65039; &#10084;&#65039; &#10084;&#65039;</td></tr>
+      </tbody>
+    </table></div>
+    <div class="xsb"><span>Sheet: Love Analysis &nbsp;|&nbsp; Actuarial Risk of Losing Her: 0.00%</span><span>SUM(Love) = 2^&#8734; &nbsp;|&nbsp; Nazar: &#129535;</span></div>
+  </div>
+</section>
+
+<!-- ══ 10. QUIZ ══ -->
+<section id="quiz">
+  <h2 class="stit">&#9889; How Well Do You Know Us? &#9889;</h2>
+  <div class="quiz-wrap">
+    <div class="quiz-progress"><div class="quiz-bar" id="qBar"></div></div>
+    <div class="char-wrap">
+      <div class="char-hat"></div>
+      <div class="char-body" id="charBody">
+        <div class="char-eyes"><div class="char-eye"></div><div class="char-eye"></div></div>
+        <div class="char-mouth"></div>
+        <div class="char-tear l"></div>
+        <div class="char-tear r"></div>
+      </div>
+      <span class="char-sparkle l" id="sparkL">&#10024;</span>
+      <span class="char-sparkle r" id="sparkR">&#10024;</span>
+      <div class="char-label" id="charLabel"></div>
+    </div>
+    <div id="qArea">
+      <div id="qType" class="q-type"></div>
+      <div class="qq" id="qQ"></div>
+      <div class="qos" id="qOpts"></div>
+      <div class="q-explanation" id="qExp"></div>
+      <button class="q-next" id="qNext" onclick="nextQ()">Next →</button>
+    </div>
+    <div class="q-result" id="qRes">
+      <div class="q-score" id="qScore"></div>
+      <div class="q-result-msg" id="qMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11. FINALE ══ -->
+<section id="finale">
+  <canvas id="finCanvas"></canvas>
+  <div class="fc">
+    <p class="fmsg">
+      Puchu,<br/><br/>
+      You walked onto a bus in Jaisalmer<br/>
+      and I walked into forever.<br/><br/>
+      From <em>rando girl</em> to my whole world.<br/>
+      From sand dunes to spreadsheets.<br/>
+      From cold mornings at Janakpuri Metro<br/>
+      to Kudmayi on repeat.<br/><br/>
+      You make me feel like I finally found<br/>
+      my person. My home. My peace.<br/><br/>
+      Ab hath pakad liya.<br/>
+      <strong>I won't let go.</strong><br/><br/>
+      <strong>More dates to come.</strong>
+      <span class="fq">"From that bus ride to right now, I'd choose you every single time."</span>
+    </p>
+    <div class="vbtn-wrap">
+      <div class="vbtn-glow"></div>
+      <button class="vbtn" onclick="finale()"><span class="vbtn-text">&#10024; Be My Valentine Forever &#10024;</span></button>
+    </div>
+    <div class="finale-reveal" id="fReveal">
+      <p class="fmm">~ mischief managed ~</p>
+      <p class="fsign">Happy Valentine's Day, Puchu. — Your Shona &#10084;&#65039;&#129419;</p>
+      <div class="finale-hearts">&#10084;&#65039; &#129535; &#10084;&#65039;</div>
+    </div>
+  </div>
+</section>
+
+<!-- Full Screen Text Reveal -->
+<div class="fs-reveal" id="fsReveal">
+  <div class="fs-mm">~ mischief managed ~</div>
+  <div class="fs-sign">Happy Valentine's Day, Puchu. — Your Shona &#10084;&#65039;&#129419;</div>
+  <div class="fs-hearts">&#10084;&#65039; &#129535; &#10084;&#65039;</div>
+</div>
+
+<!-- Finale Terminal Overlay -->
+<div class="finale-terminal" id="fTerminal">
+  <div class="ft-window">
+    <div class="ft-bar"><span class="ft-dot r"></span><span class="ft-dot y"></span><span class="ft-dot g"></span><span class="ft-title" id="fTermTitle">love_art.py</span></div>
+    <!-- Pre-run: show code + run button -->
+    <div id="ftPreView">
+      <div class="ft-pre">
+        <div class="ft-ln"><span class="ft-num">1</span><span class="ft-kw">from</span> <span class="ft-vr">art</span> <span class="ft-kw">import</span> <span class="ft-vr">ascii_heart</span><span class="ft-op">,</span> <span class="ft-vr">banner</span></div>
+        <div class="ft-ln"><span class="ft-num">2</span><span class="ft-kw">from</span> <span class="ft-vr">love</span> <span class="ft-kw">import</span> <span class="ft-vr">forever</span><span class="ft-op">,</span> <span class="ft-vr">compatibility</span></div>
+        <div class="ft-ln"><span class="ft-num">3</span><span class="ft-kw">from</span> <span class="ft-vr">approvals</span> <span class="ft-kw">import</span> <span class="ft-vr">friends</span><span class="ft-op">,</span> <span class="ft-vr">family</span></div>
+        <div class="ft-ln"><span class="ft-num">4</span></div>
+        <div class="ft-ln"><span class="ft-num">5</span><span class="ft-kw">def</span> <span class="ft-fn">draw_our_love</span><span class="ft-op">():</span></div>
+        <div class="ft-ln"><span class="ft-num">6</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-vr">heart</span> <span class="ft-op">=</span> <span class="ft-fn">ascii_heart</span><span class="ft-op">(</span><span class="ft-vr">size</span><span class="ft-op">=</span><span class="ft-cs">11</span><span class="ft-op">)</span></div>
+        <div class="ft-ln"><span class="ft-num">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-vr">heart</span><span class="ft-op">.</span><span class="ft-fn">fill</span><span class="ft-op">(</span><span class="ft-st">"N + M"</span><span class="ft-op">)</span></div>
+        <div class="ft-ln"><span class="ft-num">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-vr">heart</span><span class="ft-op">.</span><span class="ft-fn">render</span><span class="ft-op">()</span></div>
+        <div class="ft-ln"><span class="ft-num">9</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-fn">compatibility</span><span class="ft-op">.</span><span class="ft-fn">run_all_checks</span><span class="ft-op">()</span></div>
+        <div class="ft-ln"><span class="ft-num">10</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-fn">banner</span><span class="ft-op">(</span><span class="ft-st">"NILESH + MEHAK"</span><span class="ft-op">)</span></div>
+        <div class="ft-ln"><span class="ft-num">11</span></div>
+        <div class="ft-ln"><span class="ft-num">12</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-co"># Run approval pipeline</span></div>
+        <div class="ft-ln"><span class="ft-num">13</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-kw">for</span> <span class="ft-vr">person</span> <span class="ft-kw">in</span> <span class="ft-vr">friends</span> <span class="ft-op">+</span> <span class="ft-vr">family</span><span class="ft-op">:</span></div>
+        <div class="ft-ln"><span class="ft-num">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-fn">print</span><span class="ft-op">(</span><span class="ft-st">f"{person}: APPROVED ✓"</span><span class="ft-op">)</span></div>
+        <div class="ft-ln"><span class="ft-num">15</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-fn">print</span><span class="ft-op">(</span><span class="ft-st">"FINAL STATUS: APPROVED"</span><span class="ft-op">)</span></div>
+        <div class="ft-ln"><span class="ft-num">16</span></div>
+        <div class="ft-ln"><span class="ft-num">17</span><span class="ft-fn">draw_our_love</span><span class="ft-op">()</span></div>
+      </div>
+      <div class="ft-run-wrap">
+        <button class="ft-run-btn" onclick="runFinaleScript()">&#9654; Run love_art.py</button>
+      </div>
+    </div>
+    <!-- Running output -->
+    <div id="ftRunView" style="display:none">
+      <div class="ft-body" id="fTermBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ Hero Canvas ═══ */
+(function(){const c=document.getElementById('heroCanvas'),x=c.getContext('2d');let w,h,ps=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}addEventListener('resize',rs);rs();
+function P(t){this.t=t;this.x=Math.random()*w;this.y=Math.random()*h+h;this.s=Math.random()*(t==='s'?7:13)+4;this.sp=Math.random()*1.1+.4;this.o=Math.random()*.28+.07;this.sw=Math.random()*2-1;this.a=Math.random()*Math.PI*2}
+for(let i=0;i<22;i++)ps.push(new P('h'));for(let i=0;i<10;i++)ps.push(new P('s'));
+function dH(cx,cy,s,o){x.save();x.globalAlpha=o;x.translate(cx,cy);x.beginPath();x.moveTo(0,-s/4);x.bezierCurveTo(s/2,-s,s,-s/4,0,s/2);x.moveTo(0,-s/4);x.bezierCurveTo(-s/2,-s,-s,-s/4,0,s/2);x.fillStyle='#ff2d55';x.fill();x.restore()}
+function dS(cx,cy,s,o){x.save();x.globalAlpha=o;x.translate(cx,cy);x.beginPath();x.arc(0,0,s,0,Math.PI*2);x.fillStyle='#d4a04a';x.fill();x.beginPath();x.ellipse(-s*1.3,0,s*1.2,s*.5,-.3,0,Math.PI*2);x.fillStyle='rgba(212,160,74,.3)';x.fill();x.beginPath();x.ellipse(s*1.3,0,s*1.2,s*.5,.3,0,Math.PI*2);x.fill();x.restore()}
+function an(){x.clearRect(0,0,w,h);ps.forEach(p=>{p.y-=p.sp;p.a+=.02;p.x+=Math.sin(p.a)*p.sw;if(p.y<-30){p.y=h+30;p.x=Math.random()*w}p.t==='h'?dH(p.x,p.y,p.s,p.o):dS(p.x,p.y,p.s,p.o)});requestAnimationFrame(an)}an()})();
+
+/* ═══ Nav ═══ */
+const secs=document.querySelectorAll('section'),dots=document.querySelectorAll('.nav-dots a');
+const nO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)dots.forEach((d,i)=>d.classList.toggle('active',secs[i]===e.target))})},{threshold:.3});secs.forEach(s=>nO.observe(s));
+
+/* ═══ Audio Player ═══ */
+(function(){
+  const audio=new Audio('song.mp3');
+  audio.preload='auto';
+  audio.loop=true;
+  const vinyl=document.getElementById('vinyl');
+  const playBtn=document.getElementById('playBtn');
+  const playIcon=document.getElementById('playIcon');
+  const pBar=document.getElementById('pBar');
+  const pDot=document.getElementById('pDot');
+  const pCur=document.getElementById('pCur');
+  const pDur=document.getElementById('pDur');
+  const pBarWrap=document.getElementById('pBarWrap');
+  const pFallback=document.getElementById('pFallback');
+  let loaded=false;
+
+  function fmt(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec}
+
+  audio.addEventListener('loadedmetadata',()=>{loaded=true;pDur.textContent=fmt(audio.duration)});
+  audio.addEventListener('timeupdate',()=>{
+    if(!audio.duration)return;
+    const pct=(audio.currentTime/audio.duration)*100;
+    pBar.style.width=pct+'%';
+    pDot.style.left=pct+'%';
+    pCur.textContent=fmt(audio.currentTime);
+  });
+  audio.addEventListener('error',()=>{pFallback.classList.add('show')});
+
+  /* Autoplay helper */
+  function startPlaying(){
+    if(!audio.paused)return;
+    audio.play().then(()=>{
+      vinyl.classList.add('playing');
+      playIcon.innerHTML='<rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/>';
+    }).catch(()=>{});
+  }
+
+  /* Try autoplay immediately, after load, and on multiple events */
+  function setupAutoplay(){
+    startPlaying();
+    /* If browser blocks, start on any user interaction */
+    ['click','touchstart','scroll','keydown'].forEach(evt=>{
+      document.addEventListener(evt,function handler(){
+        startPlaying();
+        if(!audio.paused)document.removeEventListener(evt,handler);
+      },{once:false,passive:true});
+    });
+  }
+  audio.addEventListener('canplaythrough',setupAutoplay,{once:true});
+  setTimeout(setupAutoplay,500);
+  setTimeout(setupAutoplay,1500);
+  document.addEventListener('DOMContentLoaded',setupAutoplay);
+
+  window.togglePlay=function(){
+    if(!loaded&&audio.readyState<2){audio.load();setTimeout(window.togglePlay,300);return}
+    if(audio.paused){audio.play().then(()=>{vinyl.classList.add('playing');playIcon.innerHTML='<rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/>'}).catch(()=>{pFallback.classList.add('show')})}
+    else{audio.pause();vinyl.classList.remove('playing');playIcon.innerHTML='<polygon points="6,3 20,12 6,21"/>'}
+  };
+  window.playerSeek=function(delta){audio.currentTime=Math.max(0,Math.min(audio.duration||0,audio.currentTime+delta))};
+
+  pBarWrap.addEventListener('click',function(e){
+    if(!audio.duration)return;
+    const rect=this.getBoundingClientRect();
+    const pct=(e.clientX-rect.left)/rect.width;
+    audio.currentTime=pct*audio.duration;
+  });
+
+  document.getElementById('vinylWrap').addEventListener('click',window.togglePlay);
+})();
+
+/* ═══ Scroll animations ═══ */
+document.querySelectorAll('.ge,.gdots').forEach(e=>new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('v')})},{threshold:.1}).observe(e));
+document.querySelectorAll('.dc').forEach((c,i)=>new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('v'),i%3*80)})},{threshold:.08}).observe(c));
+
+/* ═══ Days counter ═══ */
+(function(){const s=new Date(2025,11,27),n=new Date(),d=Math.floor((n-s)/864e5);document.getElementById('daysCell').textContent=d+' days & counting \u2764\uFE0F'})();
+
+/* ═══ Tile Reveal Game ═══ */
+(function(){
+  const msgs=[
+    {icon:'🚌',msg:'The way you danced on that bus — that\'s when I knew'},
+    {icon:'👣',msg:'You held my hand first on the sand dunes. Changed my whole life.'},
+    {icon:'⚡',msg:'"Are you ALSO a Harry Potter fan?!" — your eyes lit up'},
+    {icon:'🔥',msg:'Freezing by a bonfire for 4 hours because we didn\'t want it to end'},
+    {icon:'🦋',msg:'You\'re my butterfly — my person, my home, my peace'},
+    {icon:'🎵',msg:'100% Blend. Kudmayi + I Like Me Better on repeat.'},
+    {icon:'📊',msg:'You make spreadsheets beautiful. Actuarial queen 👑'},
+    {icon:'🤫',msg:'DHOKLA, copy cat, uno reverse, obsessed, allowed — our private language nobody else gets'},
+    {icon:'🌅',msg:'The sunrise on the camel. I was looking at you.'},
+    {icon:'💗',msg:'"Teri baahon mai ghar hai mera" — that\'s when I knew it was forever'},
+    {icon:'📱',msg:'You are my favorite notification. Every single time.'},
+    {icon:'✨',msg:'"After all this time?" "Always." I truly mean it. 🧿'},
+    {icon:'🚇',msg:'Holding hands through crowded metros, balancing each other, never letting go — every single evening.'},
+    {icon:'🪑',msg:'Our Karol Bagh bench. Fruit salad, gossip, judging people, heart-to-heart. Same spot. Our spot.'},
+    {icon:'😏',msg:'"I\'m not obsessed with you." "Me neither." — both lying through their teeth, every single day.'},
+    {icon:'🌙',msg:'Late night calls where neither wants to hang up first. "Tu rakh." "Nahi tu rakh." Repeat forever.'},
+  ];
+  const grid=document.getElementById('tileGrid');
+  msgs.forEach((m,i)=>{
+    const tile=document.createElement('div');tile.className='tile';
+    tile.innerHTML=`<div class="tile-inner"><div class="tile-front"><div class="tile-q">${i+1}</div><div class="tile-tap">tap to reveal</div></div><div class="tile-back"><div class="tile-icon">${m.icon}</div><div class="tile-msg">${m.msg}</div></div></div>`;
+    tile.addEventListener('click',()=>tile.classList.add('flipped'));
+    grid.appendChild(tile);
+  });
+})();
+
+/* ═══ Quiz ═══ */
+(function(){
+const qd=[
+  {type:'emoji',label:'EMOJI REACTION',
+   q:'Mehak is stressed about work, dimag phat-level frustrated. She texts a rant. What does Nilesh reply with?',
+   o:['A detailed plan to fix her project','A selfie with a goofy smile 📸','Thoda pani peele, face wash krlo, eyes me paani maar lo 💧','Just "hmm"'],a:1,
+   exp:'He sent a cute selfie — and she replied "Teri smile dekhe sab bhul gyi mai. Happy hogyi." That\'s the cheat code. (Also "hmm" is BANNED in this chat.)'},
+  {type:'who',label:'WHO SAID THIS?',
+   q:'"I want to be your problem... Happily 😋"',
+   o:['Nilesh, being dramatic as usual','Mehak, being the absolute cutest 💕','Christy, about Shorya','Shorya, about food'],a:1,
+   exp:'Mehak said this at midnight on Jan 16th. Nilesh replied "Aww 😘😘 Puchu"'},
+  {type:'sit',label:'SCENARIO',
+   q:'Nilesh gets kidnapped! The ransom: YOUR HAIR. What do you do?',
+   o:['Negotiate a discount','"Obviously! Terse upar thodi hai mere baal" ✂️','Send Christy to handle negotiations','"Angoor khate hai" and move on'],a:1,
+   exp:'Mehak actually said this word-for-word in the chat. No hesitation. Hair < Nilesh. Confirmed.'},
+  {type:'emoji',label:'EMOJI REACTION',
+   q:'Mehak says "Meri wiring issues hai" about her fears. How did Nilesh respond?',
+   o:['"Koi ni, electrician bula lenge" 🔧','"Koi ni electronics me engineering ki degree hai mere pass 😎"','"Google kr le"','"Tab theory activated" 🧠'],a:1,
+   exp:'ECE engineer to the rescue! He said he\'d fix her wiring with his electronics degree. Smooth and sweet.'},
+  {type:'who',label:'WHO SAID THIS?',
+   q:'"Teri smile dekhe sab bhul gyi mai. Happy hogyi." — what happened right before this?',
+   o:['They were on the ATV ride watching the sunset together','He waited for her in the cold at Janakpuri Metro','He sent her a selfie while she was ranting about work 📸','He showed up at her flat unannounced after her standup meeting'],a:2,
+   exp:'Mehak was losing it — "bhyi mera dimag phat jayega, yeh never ending kaam." Then Nilesh dropped a selfie. She went from "doob kr marjaun kya" to "Happy hogyi" in 0.2 seconds. That smile is a cheat code.'},
+  {type:'sit',label:'SCENARIO',
+   q:'Mehak says "Merko fear of judgement bahut zada hai" late at night. She\'s vulnerable. What does Nilesh say to make it okay?',
+   o:['"Same yaar, sojao ab"','"Koi ni electronics me engineering ki degree hai mere pass 😎" — he\'ll fix her wiring','"Don\'t overthink, goodnight"','"I\'ll protect you from everything" and sends more kissis'],a:1,
+   exp:'She said "Meri wiring issues hai. Please bear with me." He replied "Koi ni electronics me engineering ki degree hai mere pass 😎" then followed up with "Bhoht pyaar krta hu tjhe. I will protect you from everything." ECE + love = best combo.'},
+  {type:'emoji',label:'EMOJI REACTION',
+   q:'Nilesh says something incredibly sweet and romantic. What\'s Mehak\'s first response?',
+   o:['"I love you too baby 🥺" (normal human response)','"Ewww" (but secretly melting inside) 😏','"Copy cat!" (because she thought it first)','"My brain is not braining" 🤯'],a:1,
+   exp:'The classic Mehak "ewww" — which actually means "I love it so much but I will NOT give you the satisfaction of knowing that."'},
+  {type:'sit',label:'SCENARIO',
+   q:'Dumbledore appears and offers Nilesh ONE magical power. He picks:',
+   o:['Apparition — to teleport to Puchu instantly','Unagi — oh wait, he thinks he already has it 🙄','Legilimency — to know what Puchu is thinking','Time-Turner — to relive Jaisalmer forever'],a:1,
+   exp:'He genuinely believes he has Unagi (supreme awareness). Mehak\'s permanent response: 🙄🙄🙄'},
+  {type:'who',label:'WHO SAID THIS?',
+   q:'"Tu Karol Bagh chap!" ...and the reply was "Tu Dwarka chaap. Chapri." Who started it?',
+   o:['Nilesh called her Karol Bagh chap first 😏','Mehak called him Dwarka chaap first','Sneha called them both chaaps','They said it in perfect sync (copy cat moment)'],a:0,
+   exp:'Nilesh lovingly called her "Karol bagh chap." She fired back with "Dwarka chaap. Chapri." And he said "Ye hui na baat 🥹" — mood fixed.'},
+  {type:'sit',label:'SCENARIO',
+   q:'It\'s pouring rain at Janakpuri Metro. Nilesh has been waiting 20 mins. He texts "almost there?" What do you reply?',
+   o:['"2 min baby" (actual ETA: 15 min)','"Thand mai wait karega ab 😭😭😭😭😭" with 9 crying emojis','Uno reverse: "Actually I\'M already here waiting for YOU"','"YOU DO NOT TELL ME WHAT TO DO" then show up 3 min later'],a:1,
+   exp:'Based on real metro chaos — Mehak once sent "Sorry 😭teko wait krna padega" with guilt-ridden crying emojis while Nilesh said "Worth it babe 😘"'},
+];
+let cq=0,sc=0;const body=document.getElementById('charBody'),lbl=document.getElementById('charLabel'),spL=document.getElementById('sparkL'),spR=document.getElementById('sparkR');
+function setChar(state,msg){body.className='char-body';spL.className='char-sparkle l';spR.className='char-sparkle r';lbl.className='char-label';
+void body.offsetWidth;
+if(state==='happy'){body.classList.add('happy');spL.classList.add('happy');spR.classList.add('happy');lbl.classList.add('happy');lbl.textContent=msg||'Yayyy! 🎉'}
+else if(state==='sad'){body.classList.add('sad');lbl.classList.add('sad');lbl.textContent=msg||'Oops! 😢'}
+else{lbl.textContent=msg||''}}
+function loadQ(){
+  if(cq>=qd.length){showRes();return}
+  const d=qd[cq];
+  document.getElementById('qBar').style.width=(cq/qd.length*100)+'%';
+  const typeEl=document.getElementById('qType');
+  typeEl.className='q-type '+d.type;typeEl.textContent=d.label;
+  document.getElementById('qQ').textContent=d.q;
+  document.getElementById('qExp').textContent='';
+  document.getElementById('qNext').classList.remove('show');
+  const el=document.getElementById('qOpts');el.innerHTML='';
+  d.o.forEach((o,i)=>{const b=document.createElement('div');b.className='qo';b.textContent=o;b.addEventListener('click',()=>pick(i,b));el.appendChild(b)});
+  setChar('neutral','🤔');
+}
+function pick(i,btn){
+  const d=qd[cq];
+  document.querySelectorAll('.qo').forEach(o=>o.classList.add('d'));
+  document.getElementById('qExp').textContent=d.exp;
+  if(i===d.a){btn.classList.add('c');sc++;setChar('happy','Yesss! Correct! 🎉')}
+  else{btn.classList.add('w');document.querySelectorAll('.qo')[d.a].classList.add('c');setChar('sad','Noooo! 😭')}
+  setTimeout(()=>{document.getElementById('qNext').classList.add('show')},800);
+}
+window.nextQ=function(){cq++;loadQ()}
+function showRes(){
+  document.getElementById('qBar').style.width='100%';
+  document.getElementById('qArea').style.display='none';
+  document.getElementById('qRes').style.display='block';
+  document.getElementById('qScore').textContent=sc+'/'+qd.length;
+  setChar('happy','🥰');
+  const pct=sc/qd.length;
+  let msg;
+  if(pct===1)msg='PERFECT SCORE! 💖⚡\nYou know us better than we know ourselves.\nSoulmates: CONFIRMED by every algorithm.';
+  else if(pct>=.8)msg='Outstanding! Almost perfect! ✨\nYou remember everything. This is why I love you.';
+  else if(pct>=.6)msg='Pretty good! 💕\nBut we need more pillow fort study sessions...';
+  else if(pct>=.4)msg='Hmm... 🤔\nMore bonfire nights and Kudmayi listening required!';
+  else msg='Were you even there in Jaisalmer?! 😂\nJk, I love you anyway. Let\'s make more memories.';
+  document.getElementById('qMsg').textContent=msg;
+}
+loadQ();
+})();
+
+/* ═══ Finale Canvas ═══ */
+(function(){const c=document.getElementById('finCanvas'),x=c.getContext('2d');let w,h,ps=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}addEventListener('resize',rs);rs();
+function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.s=Math.random()*9+3;this.sp=Math.random()*.6+.2;this.o=Math.random()*.16+.04;this.sw=Math.random()*1-.5;this.a=Math.random()*Math.PI*2}
+for(let i=0;i<20;i++)ps.push(new P());
+function dr(cx,cy,s,o){x.save();x.globalAlpha=o;x.translate(cx,cy);x.beginPath();x.moveTo(0,-s/4);x.bezierCurveTo(s/2,-s,s,-s/4,0,s/2);x.moveTo(0,-s/4);x.bezierCurveTo(-s/2,-s,-s,-s/4,0,s/2);x.fillStyle='#d4a04a';x.fill();x.restore()}
+function an(){x.clearRect(0,0,w,h);ps.forEach(p=>{p.y-=p.sp;p.a+=.012;p.x+=Math.sin(p.a)*p.sw;if(p.y<-20){p.y=h+20;p.x=Math.random()*w}dr(p.x,p.y,p.s,p.o)});requestAnimationFrame(an)}an()})();
+
+/* ═══ Confetti ═══ */
+function finale(){
+  const term=document.getElementById('fTerminal');
+  /* Reset views */
+  document.getElementById('ftPreView').style.display='';
+  document.getElementById('ftRunView').style.display='none';
+  document.getElementById('fTermTitle').textContent='love_art.py';
+  term.classList.add('on');
+  term.classList.remove('fade');
+}
+
+window.runFinaleScript=function(){
+  /* Switch to running view */
+  document.getElementById('ftPreView').style.display='none';
+  document.getElementById('ftRunView').style.display='';
+  document.getElementById('fTermTitle').textContent='love_art.py — running...';
+  const term=document.getElementById('fTerminal');
+  const body=document.getElementById('fTermBody');
+  body.textContent='';
+
+  const code=[
+    {t:'cmd',s:'$ python3 love_art.py'},
+    {t:'',s:''},
+    {t:'out',s:'    ****     ****'},
+    {t:'out',s:'  **    ** **    **'},
+    {t:'out',s:' *        *        *'},
+    {t:'out',s:' *     N  +  M     *'},
+    {t:'out',s:'  *    FOREVER     *'},
+    {t:'out',s:'   *             *'},
+    {t:'out',s:'    *    2^t    *'},
+    {t:'out',s:'      *       *'},
+    {t:'out',s:'        *   *'},
+    {t:'out',s:'          *'},
+    {t:'',s:''},
+    {t:'out',s:' ╔═════════════════════════════════╗'},
+    {t:'out',s:' ║   N I L E S H  +  M E H A K   ║'},
+    {t:'out',s:' ╚═════════════════════════════════╝'},
+    {t:'',s:''},
+    {t:'out',s:' ┌─── Compatibility Check ─────────┐'},
+    {t:'out',s:' │  Spotify Blend ..... 100%    ✓  │'},
+    {t:'out',s:' │  Finish sentences .. SYNCED  ✓  │'},
+    {t:'out',s:' │  Think same thought  YES     ✓  │'},
+    {t:'out',s:' │  Obsessed .......... ACTIVE  😏 │'},
+    {t:'out',s:' │  Love formula ...... 2^t → ∞ ✓  │'},
+    {t:'out',s:' │  Comfort level ..... Home    ✓  │'},
+    {t:'out',s:' │  Hand-holding ...... Always  ✓  │'},
+    {t:'out',s:' │  Result: SOULMATES CONFIRMED    │'},
+    {t:'out',s:' └─────────────────────────────────┘'},
+    {t:'',s:''},
+    {t:'out',s:' ┌─── Approval Pipeline ───────────┐'},
+    {t:'out',s:' │  Sneha ........... APPROVED  ✓  │'},
+    {t:'out',s:' │  Christy ......... APPROVED  ✓  │'},
+    {t:'out',s:' │  Shorya .......... APPROVED  ✓  │'},
+    {t:'out',s:' │  Neha ............ APPROVED  ✓  │'},
+    {t:'out',s:' │  Poorva .......... APPROVED  ✓  │'},
+    {t:'out',s:' │  Aanoushka ....... APPROVED  ✓  │'},
+    {t:'out',s:' │  Spotify ......... APPROVED  ✓  │'},
+    {t:'out',s:' │  The Universe .... APPROVED  ✓  │'},
+    {t:'out',s:' └─────────────────────────────────┘'},
+    {t:'',s:''},
+    {t:'out',s:' ╔═════════════════════════════════════╗'},
+    {t:'out',s:' ║  FINAL STATUS:  A P P R O V E D    ║'},
+    {t:'out',s:' ╚═════════════════════════════════════╝'},
+    {t:'',s:''},
+    {t:'out',s:' > "After all this time?"'},
+    {t:'out',s:' > "Always." ❤️🧿'},
+    {t:'',s:''},
+    {t:'out',s:' > Happy Valentine\'s Day, Puchu.'},
+    {t:'out',s:' > — Your Shona'},
+  ];
+
+  let i=0;
+  function typeLine(){
+    if(i>=code.length){
+      /* Done — start reveal sequence */
+      term.classList.add('fade');
+      setTimeout(()=>{
+        term.classList.remove('on','fade');
+        const fs=document.getElementById('fsReveal');
+        fs.classList.add('on');fs.classList.remove('shrink','gone');
+        const cols=['#d4a04a','#a855f7','#ff2d55','#ffd700','#1db954','#f5d998','#fff','#8957e5'];
+        for(let j=0;j<200;j++){const c=document.createElement('div');Object.assign(c.style,{position:'fixed',left:Math.random()*100+'vw',top:'-10px',width:Math.random()*10+4+'px',height:Math.random()*10+4+'px',background:cols[~~(Math.random()*cols.length)],borderRadius:Math.random()>.5?'50%':'2px',pointerEvents:'none',zIndex:10002,animation:`cf ${Math.random()*3+2}s linear forwards`,animationDelay:Math.random()*1.5+'s',opacity:Math.random()*.8+.2});document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
+        setTimeout(()=>{fs.classList.add('shrink');
+          setTimeout(()=>{fs.classList.add('gone');document.getElementById('fReveal').classList.add('on');
+            setTimeout(()=>{fs.classList.remove('on','shrink','gone')},500);
+          },1000);
+        },3500);
+      },600);
+      return;
+    }
+    const item=code[i];
+    /* Pause line — brief gap before running */
+    if(item.t==='pause'){i++;setTimeout(typeLine,500);return}
+    /* Empty line */
+    if(item.s===''){body.textContent+='\n';i++;setTimeout(typeLine,60);return}
+    /* Type character by character */
+    let j=0;const speed=item.t==='cmd'?35:item.t==='code'?18:12;
+    const lineDelay=item.t==='cmd'?200:item.t==='code'?50:30;
+    function typeChar(){
+      if(j<item.s.length){body.textContent+=item.s[j];j++;
+        body.scrollTop=body.scrollHeight;
+        setTimeout(typeChar,speed);}
+      else{body.textContent+='\n';i++;body.scrollTop=body.scrollHeight;setTimeout(typeLine,lineDelay)}
+    }typeChar();
+  }
+  setTimeout(typeLine,400);
+}
+</script>
+</body>
+</html>
